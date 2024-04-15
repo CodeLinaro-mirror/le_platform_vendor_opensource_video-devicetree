@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
 &soc {
@@ -12,7 +12,7 @@
 		#address-cells = <1>;
 		#size-cells = <1>;
 
-		reg = <0x0aa00000 0xF0000>;
+		reg = <0x0aa00000 0xf0000>;
 		interrupts = <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>;
 
 		/* Supply */
@@ -25,9 +25,9 @@
 			 <&videocc VIDEO_CC_MVS0_CLK>,
 			 <&videocc VIDEO_CC_MVS0_CLK_SRC>;
 		clock-names =
-			 "gcc_video_axi0",
-			 "core_clk",
-			 "vcodec_clk",
+			 "iface",
+			 "core",
+			 "vcodec0_core",
 			 "video_cc_mvs0_clk_src";
 
 		/* Bus Interconnects */
@@ -36,8 +36,8 @@
 			 <&mc_virt MASTER_LLCC &mc_virt SLAVE_EBI1>,
 			 <&mmss_noc MASTER_VIDEO &gem_noc SLAVE_LLCC>;
 		interconnect-names =
-			 "venus-cnoc",
-			 "venus-ddr",
+			 "cpu-cfg",
+			 "video-mem",
 			 "venus-llcc";
 
 		/* FW load region */
