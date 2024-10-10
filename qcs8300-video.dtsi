@@ -12,10 +12,10 @@
 
 		power-domains = <&videocc VIDEO_CC_MVS0C_GDSC>,
 			<&videocc VIDEO_CC_MVS0_GDSC>,
-			<&rpmhpd QCS8300_MXC>,
+			<&rpmhpd QCS8300_MX>,
 			<&rpmhpd QCS8300_MMCX>;
 
-		power-domain-names = "iris-ctl", "vcodec", "mxc", "mmcx";
+		power-domain-names = "iris-ctl", "vcodec", "mx", "mmcx";
 		operating-points-v2 = <&iris_opp_table>;
 
 		clocks = <&gcc GCC_VIDEO_AXI0_CLK>,
