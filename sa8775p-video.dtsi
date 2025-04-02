@@ -9,6 +9,8 @@
 
 		reg = <0 0x0aa00000 0 0xf0000>;
 		interrupts = <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>;
+		#address-cells = <2>;
+		#size-cells = <2>;
 
 		power-domains = <&videocc VIDEO_CC_MVS0C_GDSC>,
 			<&videocc VIDEO_CC_MVS0_GDSC>,
