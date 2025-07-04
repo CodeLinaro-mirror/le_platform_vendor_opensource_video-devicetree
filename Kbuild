@@ -1,4 +1,4 @@
-
+ifneq ($(CONFIG_QLI_VIDEO_DEVICETREE), y)
 ifeq ($(CONFIG_ARCH_WAIPIO), y)
 dtbo-y += waipio-vidc.dtbo
 endif
@@ -44,3 +44,4 @@ endif
 always-y    := $(dtb-y) $(dtbo-y)
 subdir-y    := $(dts-dirs)
 clean-files    := *.dtb *.dtbo
+endif
