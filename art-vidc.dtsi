@@ -20,18 +20,21 @@
 				<&videocc VIDEO_CC_MVS0_GDSC>,
 				<&videocc VIDEO_CC_MVS0_VPP0_GDSC>,
 				<&videocc VIDEO_CC_MVS0_VPP1_GDSC>,
-				<&videocc VIDEO_CC_MVS0A_GDSC>;
-				<&videocc VCODEC_VIDEO_CC_MM_INT_GDSCR>;
-		power-domain-names = "iris-ctl", "vcodec", "vpp0", "vpp1", "apv", "mm-int";
+				<&videocc VIDEO_CC_MVS0A_GDSC>,
+				<&videocc VIDEO_CC_MM_INT_GDSC>,
+				<&videocc VIDEO_CC_AXI0_CX_INT_GDSC>;
+		power-domain-names = "iris-ctl", "vcodec", "vpp0", "vpp1", "apv", "mm-int", "cx-int";
 
 		/* Clocks */
 		clocks =
 			 <&gcc GCC_VIDEO_AXI0C_CLK>,
 			 <&gcc GCC_VIDEO_AXI0_CLK>,
-			  <&videocc VIDEO_CC_MVS0C_CLK>,
+			 <&videocc VIDEO_CC_MVS0C_CLK>,
 			 <&videocc VIDEO_CC_MVS0C_FREERUN_CLK>,
 			 <&videocc VIDEO_CC_MVS0C_CTL_FREERUN_CLK>,
-			 <&videocc VCODEC_VIDEO_CC_MVS0C_DEBUG_CBCR>,
+			 <&videocc VIDEO_CC_MVS0C_DEBUG_CLK>,
+			 <&videocc VIDEO_CC_CX_AXI0_CLK>,
+			 <&videocc VIDEO_CC_MVS0_VPP0_VPP1_GATING_CLK>,
 			 <&videocc VIDEO_CC_MVS0_CLK>,
 			 <&videocc VIDEO_CC_MVS0B_CLK>,
 			 <&videocc VIDEO_CC_MVS0_VPP0_CLK>,
@@ -48,6 +51,8 @@
 			 "video_cc_mvs0c_freerun_clk",
 			 "video_cc_mvs0c_ctl_freerun_clk",
 			 "video_cc_mvs0c_debug_clk",
+			 "video_cc_cx_axi0_clk",
+			 "video_cc_mvs0_vpp0_vpp1_gating_clk",
 			 "video_cc_mvs0_clk",
 			 "video_cc_mvs0b_clk",
 			 "video_cc_mvs0_vpp0_clk",
@@ -61,7 +66,7 @@
 
 		/* Bus Interconnects */
 		interconnects =
-			 <&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_VENUS_CFG>,
+			 <&gem_noc MASTER_APPSS_PROC &stdst_cfg_noc SLAVE_IRIS_CFG>,
 			 <&mc_virt MASTER_LLCC &mc_virt SLAVE_EBI1>,
 			 <&mmss_noc MASTER_VIDEO_MVP &gem_noc SLAVE_LLCC>;
 		interconnect-names =
