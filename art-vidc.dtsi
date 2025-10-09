@@ -13,7 +13,7 @@
 		#size-cells    = <2>;
 
 		reg = <0x0 0x02000000 0x0 0xF0000>;
-		interrupts = <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>;
+		interrupts = <GIC_ESPI 238 IRQ_TYPE_LEVEL_HIGH>;
 
 		/* Power Domains */
 		power-domains = <&videocc VIDEO_CC_MVS0C_GDSC>,
