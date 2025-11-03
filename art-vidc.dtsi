@@ -115,12 +115,21 @@
 		non_secure_cb: non_secure_cb {
 			compatible = "qcom,vidc,cb-ns";
 			iommus = <&apps_smmu 0x1540 0x0000>,
-				 <&apps_smmu 0x1620 0x0000>,
-				 <&apps_smmu 0x1544 0x0000>;
+				 <&apps_smmu 0x1620 0x0000>;
 			memory-region = <&iommu_region_partition>;
 			qcom,iommu-faults = "non-fatal";
 			qcom,iova-best-fit;
 			qcom,iova-max-align-shift = <8>; /* 1 MB */
+			dma-coherent;
+		};
+
+		non_secure_cb_bitstream: non_secure_cb_bitstream {
+			compatible = "qcom,vidc,cb-ns-bitstream";
+			iommus = <&apps_smmu 0x1544 0x0000>;
+			memory-region = <&iommu_region_partition>;
+			qcom,iommu-faults = "non-fatal";
+			qcom,iova-best-fit;
+			qcom,iova-max-align-shift = <8>; /* 1MB */
 			dma-coherent;
 		};
 
