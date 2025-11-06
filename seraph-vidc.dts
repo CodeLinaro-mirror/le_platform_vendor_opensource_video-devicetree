@@ -18,3 +18,12 @@
 	qcom,msm-id = <672 0x10000>;
 	qcom,board-id = <0 0>, <15 0>;
 };
+
+&msm_vidc {
+	compatible = "qcom,seraph-vidc";
+	/* Supply */
+	iris-ctl-supply = <&video_cc_mvs0c_gdsc>;
+	vcodec-supply = <&video_cc_mvs0_gdsc>;
+	vpp0-supply = <&video_cc_mvs0_vpp0_gdsc>;
+	vpp1-supply = <&video_cc_mvs0_vpp1_gdsc>;
+};

@@ -51,7 +51,16 @@ dtbo-y += alor-vidc.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_SERAPH), y)
-dtbo-y += seraph-vidc.dtbo
+	COMPILE_OSS_DTS := false
+	ifeq ($(shell [[ $(VERSION) -ge 6 && $(PATCHLEVEL) -ge 6 ]] && echo true), true)
+	COMPILE_OSS_DTS := true
+	endif
+
+	ifeq ($(COMPILE_OSS_DTS), true)
+		dtbo-y += seraph-vidc-v2.dtbo
+	else
+		dtbo-y += seraph-vidc.dtbo
+	endif
 endif
 
 ifeq ($(CONFIG_ARCH_ART), y)
