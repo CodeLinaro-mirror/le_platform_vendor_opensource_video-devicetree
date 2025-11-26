@@ -95,6 +95,8 @@
 					<&secure_non_pixel_cb 0x0 0x25800000 0x0 0xda800000>,
 				<&non_secure_cb       0x0 0x0 0x0 0x25800000>,
 					<&non_secure_cb       0x0 0xffc00000  0x0 0x400000>,
+				<&non_secure_bitstream_cb 0x0 0x0 0x0 0x00100000>,
+					<&non_secure_bitstream_cb 0x0 0xffc00000 0x0 0x400000>,
 				<&secure_bitstream_cb 0x0 0x0 0x0 0x00100000>,
 					<&secure_bitstream_cb 0x0 0xffc00000 0x0 0x400000>,
 				<&secure_pixel_cb     0x0 0x0 0x0 0x00100000>,
@@ -123,7 +125,7 @@
 			dma-coherent;
 		};
 
-		non_secure_cb_bitstream: non_secure_cb_bitstream {
+		non_secure_bitstream_cb: non_secure_bitstream_cb {
 			compatible = "qcom,vidc,cb-ns-bitstream";
 			iommus = <&apps_smmu 0x1544 0x0000>;
 			memory-region = <&iommu_region_partition>;
