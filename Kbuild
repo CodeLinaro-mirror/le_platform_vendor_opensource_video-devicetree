@@ -26,6 +26,10 @@ ifeq ($(CONFIG_ARCH_TUNA), y)
 dtbo-y += tuna-vidc.dtbo
 endif
 
+ifeq ($(CONFIG_ARCH_KERA), y)
+dtbo-y += kera-vidc.dtbo
+endif
+
 ifeq ($(CONFIG_ARCH_LEMANS), y)
 ifeq ($(CONFIG_ARCH_QTI_VM), y)
 dtbo-y += sa8797p-vidc-vm-la.dtbo
