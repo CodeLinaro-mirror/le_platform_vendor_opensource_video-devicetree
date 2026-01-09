@@ -56,6 +56,7 @@ endif
 
 ifeq ($(CONFIG_ARCH_ART), y)
 dtbo-y += art-vidc.dtbo
+dtbo-y += artlh-vidc.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_RAVELIN), y)
