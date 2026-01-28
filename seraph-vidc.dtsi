@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright (c) 2024-2025 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
 &soc {
 	msm_vidc: qcom,vidc@aa00000 {
-		compatible = "qcom,seraph-vidc";
+		compatible = "qcom,seraph-vidc-common";
 		status = "ok";
 
 		/* IOMMU Config */
@@ -14,12 +14,6 @@
 
 		reg = <0xAA00000 0xF0000>;
 		interrupts = <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>;
-
-		/* Supply */
-		iris-ctl-supply = <&video_cc_mvs0c_gdsc>;
-		vcodec-supply = <&video_cc_mvs0_gdsc>;
-		vpp0-supply = <&video_cc_mvs0_vpp0_gdsc>;
-		vpp1-supply = <&video_cc_mvs0_vpp1_gdsc>;
 
 		/* Clocks */
 		clocks =

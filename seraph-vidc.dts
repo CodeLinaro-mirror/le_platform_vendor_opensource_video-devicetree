@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
 /dts-v1/;
@@ -14,7 +14,16 @@
 
 / {
 	model = "Qualcomm Technologies, Inc. Seraph";
-	compatible = "qcom,seraph";
-	qcom,msm-id = <672 0x10000>;
-	qcom,board-id = <0 0>, <15 0>;
+	compatible = "qcom,seraph", "qcom,seraphp", "qcom,idp", "qcom,seraph-idp", "qcom,seraphp-idp";
+	qcom,msm-id = <672 0x10000>, <673 0x10000>;
+	qcom,board-id = <0 0>, <15 0>, <0x10021 0>, <0x10022 0>, <0x10022 2>;
+};
+
+&msm_vidc {
+	compatible = "qcom,seraph-vidc";
+	/* Supply */
+	iris-ctl-supply = <&video_cc_mvs0c_gdsc>;
+	vcodec-supply = <&video_cc_mvs0_gdsc>;
+	vpp0-supply = <&video_cc_mvs0_vpp0_gdsc>;
+	vpp1-supply = <&video_cc_mvs0_vpp1_gdsc>;
 };
