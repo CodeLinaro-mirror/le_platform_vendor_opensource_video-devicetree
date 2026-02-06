@@ -57,6 +57,10 @@ ifeq ($(CONFIG_ARCH_SERAPH), y)
 	endif
 endif
 
+ifeq ($(CONFIG_ARCH_PIKACHU), y)
+dtbo-y += pikachu-vidc.dtbo
+endif
+
 ifeq ($(CONFIG_ARCH_ART), y)
 dtbo-y += art-vidc.dtbo
 endif
