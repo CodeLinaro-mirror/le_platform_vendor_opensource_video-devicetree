@@ -30,12 +30,6 @@ ifeq ($(CONFIG_ARCH_KERA), y)
 dtbo-y += kera-vidc.dtbo
 endif
 
-ifeq ($(CONFIG_ARCH_LEMANS), y)
-ifeq ($(CONFIG_ARCH_QTI_VM), y)
-dtbo-y += sa8797p-vidc-vm-la.dtbo
-endif
-endif
-
 ifeq ($(CONFIG_ARCH_NIOBE), y)
 dtbo-y += niobe-vidc.dtbo
 endif
@@ -70,6 +64,10 @@ endif
 
 ifeq ($(CONFIG_ARCH_RAVELIN), y)
 dtbo-y += ravelin-vidc.dtbo
+endif
+
+ifeq (y, $(filter y, $(CONFIG_ARCH_QTI_VM) $(CONFIG_QTI_QUIN_GVM)))
+dtbo-y += sa8797p-vidc-vm-la.dtbo
 endif
 
 always-y    := $(dtb-y) $(dtbo-y)
