@@ -49,7 +49,7 @@
 
 		/* Bus Interconnects */
 		interconnects =
-			 <&gem_noc MASTER_APPSS_PROC &cnoc_cfg SLAVE_VENUS_CFG>,
+			 <&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_VENUS_CFG>,
 			 <&mc_virt MASTER_LLCC &mc_virt SLAVE_EBI1>,
 			 <&mmss_noc MASTER_VIDEO &gem_noc SLAVE_LLCC>;
 		interconnect-names =
@@ -99,7 +99,7 @@
 			dma-coherent;
 		};
 
-		non_secure_non_pixel_cb: non_secure_non_pixel_cb {
+		non_secure_cb: non_secure_cb {
 			compatible = "qcom,vidc,cb-ns";
 			iommus =
 				 <&apps_smmu 0x1940 0x0000>,
