@@ -76,40 +76,20 @@
 		iommu_region_partition: iommu_region_partition {
 			/* These IOVA regions are unique per context bank */
 			iommu-addresses =
-				<&non_secure_pixel_cb 0x0        0x00100000>,
-				<&non_secure_pixel_cb 0xffc00000 0x400000>,
-				<&secure_non_pixel_cb 0x0        0x01000000>,
-				<&secure_non_pixel_cb 0x25800000 0xda800000>,
-				<&non_secure_cb       0x0        0x25800000>,
-				<&non_secure_cb       0xffc00000 0x400000>,
-				<&secure_bitstream_cb 0x0        0x00100000>,
-				<&secure_bitstream_cb 0xffc00000 0x400000>,
-				<&secure_pixel_cb     0x0        0x00100000>,
-				<&secure_pixel_cb     0xffc00000 0x400000>;
-		};
+				 <&secure_non_pixel_cb      0x0         0x01000000>,
+				 <&secure_non_pixel_cb      0x33000000  0xcd000000>,
 
-		non_secure_pixel_cb: non_secure_pixel_cb {
-			compatible = "qcom,vidc,cb-ns-pxl";
-			iommus = <&apps_smmu 0x1943 0x0000>;
-			memory-region = <&iommu_region_partition>;
-			qcom,iommu-faults = "non-fatal";
-			qcom,iova-best-fit;
-			/* log2 of desired alignment (1MB) - log2 of PAGE_SIZE; (8 = 20 - 12) */
-			qcom,iova-max-align-shift = <8>;
-			dma-coherent;
-		};
+				 <&non_secure_non_pixel_cb  0x0         0x33000000>,
+				 <&non_secure_non_pixel_cb  0xf0000000  0x10000000>,
 
-		non_secure_cb: non_secure_cb {
-			compatible = "qcom,vidc,cb-ns";
-			iommus =
-				 <&apps_smmu 0x1940 0x0000>,
-				 <&apps_smmu 0x1A60 0x0000>,
-				 <&apps_smmu 0x1944 0x0000>;
-			memory-region = <&iommu_region_partition>;
-			qcom,iommu-faults = "non-fatal";
-			qcom,iova-best-fit;
-			qcom,iova-max-align-shift = <8>; /* 1 MB */
-			dma-coherent;
+				 <&non_secure_pixel_cb      0x0         0x00500000>,
+				 <&non_secure_pixel_cb      0xf0000000  0x10000000>,
+
+				 <&secure_bitstream_cb      0x0         0x00500000>,
+				 <&secure_bitstream_cb      0xf0000000  0x10000000>,
+
+				 <&secure_pixel_cb          0x0         0x00500000>,
+				 <&secure_pixel_cb          0xf0000000  0x10000000>;
 		};
 
 		secure_non_pixel_cb: secure_non_pixel_cb {
@@ -118,21 +98,45 @@
 				 <&apps_smmu 0x1941 0x0000>,
 				 <&apps_smmu 0x1A61 0x0000>;
 			memory-region = <&iommu_region_partition>;
-			qcom,iommu-faults = "non-fatal";
 			qcom,iommu-vmid = <0xB>; /* VMID_CP_NON_PIXEL */
-			qcom,iova-best-fit;
+			/* alignment(1 MB) - log2 of PAGE_SIZE (8 = 20 - 12) */
 			qcom,iova-max-align-shift = <8>; /* 1 MB */
+			qcom,iommu-faults = "non-fatal";
+			qcom,iova-best-fit;
 			qcom,secure-context-bank;
+		};
+
+		non_secure_non_pixel_cb: non_secure_non_pixel_cb {
+			compatible = "qcom,vidc,cb-ns";
+			iommus =
+				 <&apps_smmu 0x1940 0x0000>,
+				 <&apps_smmu 0x1A60 0x0000>,
+				 <&apps_smmu 0x1944 0x0000>;
+			memory-region = <&iommu_region_partition>;
+			qcom,iova-max-align-shift = <8>; /* 1 MB */
+			qcom,iommu-faults = "non-fatal";
+			qcom,iova-best-fit;
+			dma-coherent;
+		};
+
+		non_secure_pixel_cb: non_secure_pixel_cb {
+			compatible = "qcom,vidc,cb-ns-pxl";
+			iommus = <&apps_smmu 0x1943 0x0000>;
+			memory-region = <&iommu_region_partition>;
+			qcom,iova-max-align-shift = <8>; /* 1 MB */
+			qcom,iommu-faults = "non-fatal";
+			qcom,iova-best-fit;
+			dma-coherent;
 		};
 
 		secure_bitstream_cb: secure_bitstream_cb {
 			compatible = "qcom,vidc,cb-sec-bitstream";
 			iommus = <&apps_smmu 0x1946 0x0004>;
 			memory-region = <&iommu_region_partition>;
-			qcom,iommu-faults = "non-fatal";
 			qcom,iommu-vmid = <0x9>; /* VMID_CP_BITSTREAM */
-			qcom,iova-best-fit;
 			qcom,iova-max-align-shift = <8>; /* 1 MB */
+			qcom,iommu-faults = "non-fatal";
+			qcom,iova-best-fit;
 			qcom,secure-context-bank;
 		};
 
@@ -140,10 +144,10 @@
 			compatible = "qcom,vidc,cb-sec-pxl";
 			iommus = <&apps_smmu 0x1945 0x0000>;
 			memory-region = <&iommu_region_partition>;
-			qcom,iommu-faults = "non-fatal";
 			qcom,iommu-vmid = <0xA>; /* VMID_CP_PIXEL */
-			qcom,iova-best-fit;
 			qcom,iova-max-align-shift = <8>; /* 1 MB */
+			qcom,iommu-faults = "non-fatal";
+			qcom,iova-best-fit;
 			qcom,secure-context-bank;
 		};
 	};
